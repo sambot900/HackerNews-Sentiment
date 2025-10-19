@@ -1,0 +1,287 @@
+////////////////////////////////////////////////////
+
+	HACKER NEWS API DATA POINTS
+
+////////////////////////////////////////////////////
+
+Official Firebase API (https://hacker-news.firebaseio.com/v0/)
+Item Fields (Stories, Comments, Jobs, Polls, Poll Options)
+
+id - Unique item identifier (integer)
+deleted - Boolean if item is deleted
+type - Item type: "story", "comment", "job", "poll", or "pollopt"
+by - Username of author
+time - Unix timestamp of creation
+text - Comment text (HTML), story/poll text, or job description
+dead - Boolean if item is dead/flagged
+parent - Parent comment/story ID
+poll - Associated poll ID (for poll options)
+kids - Array of child comment IDs
+url - Story URL
+score - Story/poll score (points)
+title - Story/poll/job title
+parts - Array of poll option IDs (for polls)
+descendants - Total comment count (including all nested levels)
+
+User Fields
+
+id - Username (case-sensitive)
+created - Unix timestamp of account creation
+karma - User's karma score
+about - User's self-description (HTML)
+submitted - Array of all submitted item IDs (stories + comments)
+
+Aggregated Lists
+
+maxitem - Current largest item ID
+topstories - Up to 500 top story IDs (includes jobs)
+newstories - Up to 500 new story IDs
+beststories - Up to 500 best story IDs
+askstories - Up to 200 latest Ask HN story IDs
+showstories - Up to 200 latest Show HN story IDs
+jobstories - Up to 200 latest job story IDs
+updates - Recently changed item IDs and profile IDs
+
+
+Algolia Search API (http://hn.algolia.com/api/v1/)
+Item/Story Fields (Enhanced search capabilities)
+
+objectID - Unique identifier (same as id)
+created_at - ISO timestamp string
+created_at_i - Unix timestamp (integer, useful for filtering)
+author - Username
+title - Story/Ask/Show title
+url - External URL
+points - Current score
+story_text - Story text content
+comment_text - Comment text content
+num_comments - Number of comments
+story_id - Parent story ID (for comments)
+story_title - Parent story title (for comments)
+story_url - Parent story URL (for comments)
+parent_id - Direct parent ID
+_tags - Array of tags (story, comment, ask_hn, show_hn, poll, job, author_username, story_id)
+_highlightResult - Highlighted search matches
+
+User Fields (Algolia)
+
+username - User ID
+about - User bio
+karma - Karma points
+created_at - Account creation timestamp
+created_at_i - Unix timestamp
+
+Search Parameters & Filters
+
+query - Full-text search query
+tags - Filter by type/category
+numericFilters - Filter by points, created_at_i, num_comments
+page - Pagination (0-indexed, max 1000 results total)
+hitsPerPage - Results per page (max 1000)
+
+////////////////////////////////////////////////////
+
+	POTENTIAL INSIGHTS
+
+////////////////////////////////////////////////////
+
+1. Content Analysis
+Story Performance Metrics:
+
+Top stories by points over time periods
+Average points per story category (Show HN vs Ask HN vs regular)
+Distribution of scores across all stories
+Time to reach certain point thresholds
+Stories with highest comment-to-point ratios
+Dead/deleted content patterns
+
+Temporal Patterns:
+
+Best times to post for maximum engagement
+Peak activity hours/days
+Story lifecycle (how points accumulate over time)
+Time from post to front page
+Longevity of stories on front page
+
+Content Type Distribution:
+
+Ratio of external links vs Ask HN vs Show HN vs Jobs
+Most common domains posted
+Poll frequency and engagement
+Job posting trends
+
+2. Author/User Analysis
+User Behavior:
+
+Most prolific authors by submission count
+Top authors by average points per story
+User karma growth trajectories
+Comment-to-story submission ratios
+Most active commenters
+Author tenure vs karma correlation
+
+Influence Metrics:
+
+Users whose stories consistently reach front page
+Authors with highest engagement rates
+Power user identification
+Network effects (who comments on whose posts)
+
+3. Discussion/Comment Analysis
+Engagement Patterns:
+
+Stories generating most discussion
+Average comments per story type
+Comment depth/nesting analysis
+Response time patterns
+Discussion velocity (comments per hour)
+
+Comment Quality:
+
+Longest comment threads
+Most replied-to comments
+Dead/flagged comment rates
+Parent-child comment relationships
+
+4. Topic & Trend Analysis
+Search-Based Insights (Algolia):
+
+Trending keywords/topics over time
+Technology stack mentions (Python, Rust, AI, etc.)
+Company mentions and sentiment
+Emerging vs declining topics
+Seasonal topic patterns
+
+Content Clustering:
+
+Related story identification
+Topic categorization via title/text analysis
+Domain authority (which domains get most traction)
+Cross-referencing related discussions
+
+5. Competitive/Market Intelligence
+Industry Trends:
+
+Startup/company launch tracking
+Product announcement performance
+Technology adoption curves
+Job market demand by skill
+Funding/acquisition news patterns
+
+Domain Analysis:
+
+Most shared publications/blogs
+Media source popularity trends
+New vs established domain performance
+Spam/low-quality domain identification
+
+6. Predictive Insights
+Forecasting:
+
+Predict story success based on title/time/author
+Identify rising topics before mainstream
+User karma trajectory predictions
+Optimal posting strategies
+
+Anomaly Detection:
+
+Unusual voting patterns
+Brigading/manipulation detection
+Spam story identification
+Bot account detection via submission patterns
+
+7. Network & Social Graph Analysis
+Community Structure:
+
+User interaction networks (who comments on whose posts)
+Sub-community identification (AI enthusiasts, crypto folks, etc.)
+Influencer mapping
+Echo chamber detection
+
+Relationship Metrics:
+
+User collaboration patterns
+Cross-pollination between topics
+Community overlap analysis
+
+8. Comparative Analysis
+Benchmarking:
+
+Your story vs average in category
+Domain performance vs competitors
+Author performance vs peers
+Time-based comparisons (this week vs last week)
+
+A/B Testing Insights:
+
+Title phrasing impact on engagement
+Timing impact analysis
+URL vs self-post performance
+
+9. Content Quality Indicators
+Engagement Scoring:
+
+Comments-per-point ratios
+Time on front page
+Discussion quality (thread depth, response rates)
+Controversial vs consensus posts (low points but high comments)
+
+Content Lifecycle:
+
+Decay rates for different content types
+Resurface patterns (old stories getting new comments)
+Archive analysis for historical trends
+
+10. Operational/Meta Insights
+Platform Health:
+
+Deleted/dead content rates
+Moderation patterns
+Spam submission rates
+User growth/churn rates
+Activity level trends
+
+API Usage Patterns:
+
+Data freshness (real-time vs delayed)
+Most accessed endpoints
+Rate limit analysis for scraping projects
+
+
+Specific Project Use Cases
+For Content Creators:
+
+Optimal posting times
+Title optimization
+Topic selection based on trends
+Performance benchmarking
+
+For Researchers:
+
+Sentiment analysis datasets
+Tech trend identification
+Community behavior studies
+Information diffusion patterns
+
+For Businesses:
+
+Brand mention tracking
+Competitor monitoring
+Product launch analysis
+Developer community insights
+
+For Developers:
+
+Build personalized HN readers
+Create recommendation engines
+Develop engagement dashboards
+Build alert systems for keywords/authors
+
+
+Key Limitations to Note:
+
+Algolia API caps at 1000 results per query (need pagination workarounds)
+No voting/upvoting capability (read-only)
+No private user data access
+No real-time vote counts on live stories
+Search relevance dependent on Algolia's indexing

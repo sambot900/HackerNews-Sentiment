@@ -1,0 +1,30 @@
+Sentiment Analysis
+
+We will maintain Attribute Scoresheets for each inputted UGC (User-Generated Content) obtained through Hacker News API resources such as comments or stories/posts. Each scoresheet type will have criteria for scoring positive/negative relationships.			
+
+Positive and negative relationships are arbitrary measures of comparison between a given pair: (UGC, attribute) 
+
+for every {UGC} there exists n number of {attributeScore}.
+
+where "n" is the number of attributes that exist to measure against a particular object type, such as a comment or story/post.
+
+There are two types of attributes in the system:
+
+    1. Universal attributes apply to all items of a given type. For example, every comment can be analyzed for sentiment or mood, regardless of whether it receives upvotes. Even a comment with zero engagement still has measurable emotional characteristics.
+
+    2. Conditional attributes only apply to specific subsets of content. For instance, certain metadata might only be relevant for comments made by administrators or verified users, and would never appear on regular user comments.
+
+attributeScore: -1 to 1 score where:
+							   -1 = target UGC has a negative relationship score for a given attribute.
+								0 = target UGC has no positive or negative relationship to a given attribute.
+								1 = target UGC has a positive relationship score for a given attribute.
+
+
+Categories of Attributes for Sentiment Analysis:
+------------------------------------------------
+Overview - High-level sentiment summary and key metrics
+Controversy Detection - Posts with high comment-to-point ratios, polarized discussions
+Emotional Tone - Sentiment distribution (positive/negative/neutral/mixed)
+Engagement Patterns - What drives upvotes vs comments
+Topic Clusters - Sentiment breakdown by subject matter
+Temporal Trends - How sentiment changes over time

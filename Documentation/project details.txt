@@ -1,0 +1,37 @@
+Frontend:
+
+React + TypeScript
+React Router
+Zustand (server state)
+D3.js or Recharts (data visualization)
+Tailwind CSS (modern styling)
+
+Backend:
+
+Node.js + Express (more common in industry than Fastify)
+TypeScript
+Node-cron (scheduled jobs to fetch HN data)
+
+Database:
+
+PostgreSQL
+Prisma
+Add indexes for time-series queries (story rankings over time, etc.)
+
+Caching:
+
+Redis (cache Claude API responses, HN data)
+Reduces API costs significantly
+Shows you understand performance optimization
+
+APIs/Data:
+
+HackerNews Firebase API
+Claude API
+Cache Claude responses for 24h+ to minimize cost
+
+Infrastructure:
+
+Docker + docker-compose (containers)
+Railway or Render for initial deploy
+GitHub Actions (CI/CD pipeline)

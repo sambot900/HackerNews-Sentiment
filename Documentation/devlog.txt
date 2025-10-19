@@ -1,0 +1,13 @@
+Goals:
+1. Wireframe of landing page and interface to navigate hackernews posts and comments to view their analysis.
+
+2. High-level diagrams to show what a user can do. Use case diagram?
+
+3. More specific functionalities need diagrams to explain isolated features comprehensively
+
+4. get a working home page via tsx... how to route requests to pages? get examples contrasted with flask api
+
+.............................................................................................................
+
+10/18/25:
+-Basic project setup.

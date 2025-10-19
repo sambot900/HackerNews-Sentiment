@@ -1,0 +1,76 @@
+Pertient List:
+
+Make a commit:
+git add .                         # Stage changes
+git commit -m "message"           # Commit changes
+git push                          # Push to remote
+git pull                          # Get latest changes from remote
+
+Merge dev into main (perserve dev):
+git checkout main                 # Switch to main
+git pull                          # Update main
+git merge dev                     # Merge dev into main
+git push                          # Push merged changes
+git checkout dev                  # Switch back to dev
+
+Make a feature branch:
+git checkout dev                  # Switch to dev first
+git checkout -b feature-branch    # Creates branch from dev
+git branch                        # Shows all branches, * marks current
+
+Merge a feature branch into other branch (delete feature branch)
+git checkout dev                  # Switch to dev
+git pull                          # Update dev
+git merge feature-branch          # Merge feature branch into dev
+git push                          # Push merged changes
+git branch -d feature-branch      # Delete local feature branch
+git push origin --delete feature-branch  # Delete remote feature branch
+
+Complete List:
+
+Basic Workflow:
+git status                        # Check current state
+git add <file>                    # Stage specific file
+git add .                         # Stage all changes
+git commit -m "message"           # Commit staged changes
+git push                          # Push to remote
+git pull                          # Fetch and merge from remote
+
+Branching:
+git branch                        # List branches
+git branch <name>                 # Create new branch
+git checkout <branch>             # Switch branches
+git checkout -b <name>            # Create and switch to new branch
+git merge <branch>                # Merge branch into current
+git branch -d <name>              # Delete branch
+
+Remote Management:
+git remote -v                     # List remotes
+git remote add origin <url>       # Add remote
+git push -u origin <branch>       # Push and set upstream
+git fetch  
+
+History & Inspection:
+git log                           # View commit history
+git log --oneline                 # Condensed history
+git diff                          # Show unstaged changes
+git diff --staged                 # Show staged changes
+git show <commit>                 # Show specific commit
+
+Undoing Changes:
+git restore <file>                # Discard working directory changes
+git restore --staged <file>       # Unstage file
+git reset HEAD~1                  # Undo last commit (keep changes)
+git reset --hard HEAD~1           # Undo last commit (discard changes)
+git revert <commit>               # Create new commit that undoes specified commit
+
+Stashing:
+git stash                         # Save changes temporarily
+git stash pop                     # Apply and remove latest stash
+git stash list                    # List all stashes
+git stash apply                   # Apply stash without removing
+
+Collaboration:
+git pull --rebase                 # Pull with rebase instead of merge
+git push --force-with-lease       # Safer force push
+git cherry-pick <commit>          # Apply specific commit to current branch
